@@ -1,0 +1,82 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background:linear-gradient(to right, rgb(27, 70, 122), rgb(122, 27, 62)) 
+}
+
+.tl_cdg {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.codigo_inp {
+    display: grid;
+}
+
+#lbl{
+    font-size: 50px;
+    text-align: center;
+    margin-top: -5px;
+
+    color: azure;
+}
+
+#codigo{
+    width: 350px;
+    height: 50px;
+    border-radius: 15px;
+    border: black solid 2px;
+
+    background-color: cornflowerblue;
+    color: azure;
+}
+
+#cdg_btn{
+    margin-top: 5px;
+    width: 350px;
+    height: 50px;
+    border-radius: 15px;
+    border: black solid 2px;
+
+    background-color: rgb(169, 178, 194);
+    color: azure;
+}
+
+.cdg_true {
+    transition: background 0.5s ease-out;
+    margin-top: 5px;
+    width: 350px;
+    height: 50px;
+    border-radius: 15px;
+    border: black solid 2px;
+
+    background-color: rgb(59, 228, 118) !important;
+    color: azure;
+}
+
+#entrando_msg{
+    visibility: hidden;
+    color: azure;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+
+/*Página 2 do site*/
+.msg_ttl{
+    display: flex;
+    justify-content: center;
+    margin-top: 100px;
+}
+
+#parabens_msg{
+    color: azure;
+    font-size: 40px;
+}

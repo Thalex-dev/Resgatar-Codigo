@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Supresinha</title>
+</head>
+<body>
+    <style>
+        *{
+            transition: opacity 2s ease-in;
+            opacity: 0;
+        }
+
+        body, html{
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .all{
+            transition: opacity 2s ease-in;
+            opacity: 1 !important;
+        }
+
+        .text_box{
+            overflow: hidden;
+            position: absolute;
+            z-index: 1;
+            display: grid;
+            justify-content: center;
+
+            margin-top: 200px;
+
+            width: 300px;
+            height: 100px;
+            /*height: 400px;*/
+            
+            background-color: rgb(169, 178, 194);
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+
+        .box_opened{
+            position: absolute;
+            z-index: 1;
+            display: grid;
+            justify-content: center;
+
+            margin-top: 200px;
+
+            transition: height 1s ease-in-out;
+            width: 300px;
+            height: 600px !important;
+            
+            background-color: rgb(169, 178, 194);
+            border: 1px solid black;
+            border-radius: 10px;   
+        }
+
+        .box_closed{
+            position: absolute;
+            z-index: 1;
+            display: grid;
+            justify-content: center;
+
+            margin-top: 200px;
+
+            transition: height 1s ease-out !important;
+            width: 300px;
+            height: 100px;
+            
+            background-color: rgb(169, 178, 194);
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+
+        .btn_open{
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+
+        #open_box_btn{
+            position: absolute;
+            width: 200px;
+            height: 50px;
+
+            background-color: rgb(59, 228, 118);
+            border-radius: 5px;
+            
+            font-size: 15px;
+            font-weight: 700;
+        }
+        
+        #text{
+            margin-top: 50px;
+            opacity: 0;
+            transition: opacity 0.3s ease-in !important;
+            pointer-events: none;
+            font-weight: 600;
+        }
+
+        .text_visible{
+            opacity: 1 !important;
+        }
+
+    </style>
+
+
+
+
+    <div class="msg_ttl">
+        <p id="parabens_msg">Parabéns! Você digitou o código certo!</p>
+    </div>
+    
+        <div class="text_box">
+            <div class="btn_open">
+                <button id="open_box_btn">ABRIR</button>
+            </div>
+
+            <div class="div_text">
+                <p id="text">7 MESEEEEES!!
+ AMOR, 7 MESES QUE ESTAMOS JUNTOOOOS!!!<br>
+ 7 meses de felicidade, 7 meses de mudanças, 7 meses de aprendizado, 7 meses de melhoria, 7 meses de muuuito amoor!!❤️<br>
+ Esses 7 meses foram os melhores meses em muito tempo, porque foi ao seu lado que eu passei esse tempo todo!<br>
+ Meu Amor, ainda não podemos nos ver todos os dias, mas cada momento que a gente tem, é único e significa muito para mim!❤️<br>
+ Eu desejo e sonho que nós dois vamos viver juntos um dia, vamos formar uma família incrível, ter nossa casa dos sonhos, nossos pets, nossa Maduzinha e tudo que a gente sonha!<br>
+ Amor, eu te amo muito, a cada dia que passa meu amor por você aumenta!<br>
+ Desejo que o nosso relacionamento tenha comemorações até o dia em que um de nós partir, pois quero viver contigo pro resto da vida!🫶🏻❤️<br>
+
+ Eu te amooo muiitoooo, Meu Amor, beijo do seu cabeludo!😘🫶🏻</p>
+            </div>
+
+        </div>
+
+
+
+
+    <script>
+        let all = document.querySelectorAll("*:not(#text)");
+        all.forEach(todos =>{
+            setTimeout(()=>{
+                todos.classList.add("all");
+            }, 500);
+        });
+        
+        let botao_abrir = document.getElementById("open_box_btn");
+        let textbox = document.querySelector(".text_box");
+        let text = document.getElementById("text");
+
+        let aberto = false;
+
+        function AlternarCaixa() {
+            if (!aberto) {
+                textbox.classList.remove("box_closed");
+                textbox.classList.add("box_opened");
+                botao_abrir.innerText = "FECHAR";
+            
+                setTimeout(()=> {
+                    text.classList.add("text_visible");
+                },1000);
+
+                aberto = true;
+            } else {
+                text.classList.remove("text_visible");
+                textbox.classList.remove("box_opened");
+                textbox.classList.add("box_closed");
+
+                botao_abrir.innerText = "ABRIR";
+                aberto = false;
+            };
+        };
+        botao_abrir.addEventListener("click", AlternarCaixa);
+
+    </script>
+</body>
+</html>
